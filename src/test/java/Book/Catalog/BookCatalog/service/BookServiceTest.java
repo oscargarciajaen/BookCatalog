@@ -28,6 +28,20 @@ class BookServiceTest {
     @InjectMocks
     BookService service;
 
+    @Test
+    void saveBook(){
+        Book book = new Book();
+        book.setTitulo("Game of Thrones");
+        book.setId(200L);
+        when (repository.findById(200L)).thenReturn(Optional.of(book));
+
+        if (repository.findById(200L) != null){
+            BookDTO testBook = service.findById(200L);
+            assertThat(testBook).isNotNull();
+            assertThat(testBook.getTitulo()).isEqualTo("Game of Thrones");
+        }
+    }
+
 
     @Test
     void getBookById() {
