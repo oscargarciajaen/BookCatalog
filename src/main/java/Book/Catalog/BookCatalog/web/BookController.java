@@ -26,9 +26,10 @@ public class BookController {
     }
 
     @PostMapping
-    public ResponseEntity<Book> createBook(@RequestBody Book book){
+    public ResponseEntity<BookDTO> createBook(@RequestBody Book book){
         Book guardado = bookService.save(book);
-        return ResponseEntity.created(URI.create("/books/" + guardado.getId())).body(guardado);
+        BookDTO dto = new BookDTO(guardado);
+        return ResponseEntity.created(URI.create("/books/" + guardado.getId())).body(dto);
     }
 
     @GetMapping("/category/{category}")
