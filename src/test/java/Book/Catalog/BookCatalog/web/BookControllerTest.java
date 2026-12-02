@@ -118,6 +118,20 @@ class BookControllerTest {
     }
 
     @Test
+    void updateBooks_ShouldBeReturnUpdatedBook() throws Exception {
+        Book sampleBook = new Book("Game of thrones", 500);
+        sampleBook.setId(1L);
+        BookDTO dtoExample = new BookDTO(sampleBook);
+        given(bookService.findById(1L)).willReturn(dtoExample);
+        given(bookService.updateNameOfBook(1L, dtoExample.getTitulo())).willReturn(dtoExample);
+
+        mockMvc.perform(put("/books/1")
+                        .accept(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.titulo").value("Game of thrones"));
+    }
+
+    @Test
     void deleteBook_Success() throws Exception {
         Long bookId = 1L;
 

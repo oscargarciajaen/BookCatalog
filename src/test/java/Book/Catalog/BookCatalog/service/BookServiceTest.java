@@ -91,4 +91,20 @@ class BookServiceTest {
         verify(repository, never()).deleteById(any());
     }
 
+    @Test
+    void updateNameOfBook() {
+        Book book = new Book(1L, "Game of Thrones", BookCategory.FANTASIA);
+        when(repository.findById(1L)).thenReturn(Optional.of(book));
+        when(repository.existsById(1L)).thenReturn(true);
+        doNothing().when(repository).deleteById(1L);
+        when(repository.save(any(Book.class))).thenReturn(book);
+
+        BookDTO result = service.updateNameOfBook(1L, "New Title");
+
+        assertThat(result).isNotNull();
+        assertThat(result.getTitulo()).isEqualTo("New Title");
+        verify(repository, times(1)).deleteById(1L);
+        verify(repository, times(1)).save(any(Book.class));
+    }
+
 }
