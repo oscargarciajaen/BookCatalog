@@ -58,4 +58,14 @@ public class BookService {
         }
         repository.deleteById(id);
     }
+
+    public BookDTO updateNameOfBook(Long id, String title){
+        Optional<Book> book = repository.findById(id);
+        Book realBook = book.orElseThrow(() -> new RuntimeException("El libro no existe"));
+        realBook.setTitulo(title);
+        deleteBook(id);
+        save(realBook);
+        BookDTO bookdto = new BookDTO(realBook);
+        return bookdto;
+    }
 }

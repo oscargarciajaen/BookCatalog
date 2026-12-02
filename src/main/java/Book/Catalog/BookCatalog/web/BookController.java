@@ -50,4 +50,11 @@ public class BookController {
         bookService.deleteBook(id);
         return ResponseEntity.noContent().build();
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<BookDTO> updateBook(@PathVariable("id") Long id) {
+        BookDTO book = bookService.findById(id);
+        bookService.updateNameOfBook(id, book.getTitulo());
+        return ResponseEntity.ok(book);
+    }
 }
